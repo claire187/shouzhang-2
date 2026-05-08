@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手帐封面页</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="page-header">
+      <p class="eyebrow">交互网页原型</p>
+      <div class="title-row">
+        <div>
+          <h1>手帐封面页</h1>
+          <p class="panel-intro">
+            图片固定呈现在上方，下方分为三个模块。环境支持多选叠加，音效会自动跟随当前环境组合。
+          </p>
+        </div>
+        <button id="resetButton" class="ghost-btn" type="button">重置参数</button>
+      </div>
+      <div id="readonlyBanner" class="readonly-banner" hidden>
+        <span id="readonlyGroup">作品查看模式</span>
+        <span id="readonlyTime"></span>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="stage-wrapper" id="stageWrapper">
+        <div class="stage-hud">
+          <span id="hudEnvironment">环境：无</span>
+          <span id="hudSound">音效：未播放</span>
+        </div>
+
+        <div class="image-stage">
+          <div id="temperatureOverlay" class="temperature-overlay"></div>
+          <img id="mainImage" src="./assets/main-photo.jpg" alt="交互调节主图" />
+          <canvas id="weatherCanvas"></canvas>
+          <div id="lightFlash" class="light-flash"></div>
+        </div>
+      </section>
+
+      <section class="controls-grid">
+        <section class="control-group">
+          <h2>色彩</h2>
+
+          <label class="control-item">
+            <span>色温 <strong id="temperatureValue">0</strong></span>
+            <input id="temperature" type="range" min="-100" max="100" value="0" />
+          </label>
+
+          <label class="control-item">
+            <span>饱和度 <strong id="saturationValue">100%</strong></span>
+            <input id="saturation" type="range" min="0" max="200" value="100" />
+          </label>
+
+          <label class="control-item">
+            <span>亮度 <strong id="brightnessValue">100%</strong></span>
+            <input id="brightness" type="range" min="50" max="170" value="100" />
+          </label>
+        </section>
+
+        <section class="control-group">
+          <h2>环境</h2>
+          <p class="group-tip">可多选叠加：风、雪、雨、阴云。</p>
+
+          <div class="option-grid">
+            <label class="toggle-card">
+              <input class="environment-toggle" type="checkbox" value="wind" />
+              <span>风</span>
+            </label>
+            <label class="toggle-card">
+              <input class="environment-toggle" type="checkbox" value="snow" />
+              <span>雪</span>
+            </label>
+            <label class="toggle-card">
+              <input class="environment-toggle" type="checkbox" value="rain" />
+              <span>雨</span>
+            </label>
+            <label class="toggle-card">
+              <input class="environment-toggle" type="checkbox" value="cloud" />
+              <span>阴云</span>
+            </label>
+          </div>
+
+          <label class="control-item">
+            <span>环境强度 <strong id="weatherIntensityValue">55%</strong></span>
+            <input id="weatherIntensity" type="range" min="0" max="100" value="55" />
+          </label>
+        </section>
+
+        <section class="control-group">
+          <div class="group-title-row">
+            <h2>音效</h2>
+            <button id="audioToggle" class="primary-btn" type="button">播放音效</button>
+          </div>
+
+          <label class="control-item">
+            <span>音量 <strong id="volumeValue">65%</strong></span>
+            <input id="volume" type="range" min="0" max="100" value="65" />
+          </label>
+
+          <div class="sound-panel">
+            <p class="sound-title">当前自动音效</p>
+            <p id="soundSummary" class="sound-summary">未勾选环境时，仅保留静态画面。</p>
+          </div>
+
+          <p class="audio-tip">浏览器通常需要先点击一次“播放音效”，自动生成的环境声才会开始播放。</p>
+        </section>
+      </section>
+
+      <section id="submitPanel" class="submit-panel">
+        <div>
+          <h2>提交作品</h2>
+          <p class="group-tip">输入组名后提交，教师端会自动接收并汇总查看链接。</p>
+        </div>
+        <div class="submit-controls">
+          <label class="group-name-field">
+            <span>组名</span>
+            <input id="groupNameInput" type="text" placeholder="例如：第三组" maxlength="30" />
+          </label>
+          <button id="submitButton" class="primary-btn" type="button">提交当前作品</button>
+        </div>
+        <p id="submitStatus" class="submit-status">提交后会生成可在教师端打开的作品链接。</p>
+        <a id="submissionLink" class="submission-link" href="#" target="_blank" rel="noopener" hidden>打开已提交作品</a>
+      </section>
+    </main>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
